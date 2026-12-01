@@ -56,7 +56,7 @@
 <script>
 (function () {
   var MESSENGER = "https://hub.vonneuro.com";
-  var to = ["fcaravelli", "np.institute"].join("@");   // assembled to keep it away from harvesters
+  var to = ["fc", "np.institute"].join("@");   // assembled to keep it away from harvesters
   var ref = new URLSearchParams(location.search).get("ref") || "";
   Array.prototype.forEach.call(document.querySelectorAll("a.report"), function (a) {
     a.href = "mailto:" + to + "?subject=" + encodeURIComponent("vonNeuro device report: " + ref);

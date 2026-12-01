@@ -139,7 +139,7 @@ class CrossbarDriver(Driver):
 </div>
 <script>
 (function () {
-  var to = ["fcaravelli", "np.institute"].join("@");   // assembled to keep it away from harvesters
+  var to = ["fc", "np.institute"].join("@");   // assembled to keep it away from harvesters
   Array.prototype.forEach.call(document.querySelectorAll("a.report"), function (a) {
     a.href = "mailto:" + to + "?subject=" + encodeURIComponent("Connecting hardware to vonNeuro");
   });

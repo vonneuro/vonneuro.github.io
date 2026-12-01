@@ -54,7 +54,7 @@ iv = array.run("iv_sweep", channel=3, amplitude=0.25, frequency=10)["memristor"]
 <script>
 (function () {
   var MESSENGER = "https://hub.vonneuro.com";
-  var to = ["fcaravelli", "np.institute"].join("@");   // assembled to keep it away from harvesters
+  var to = ["fc", "np.institute"].join("@");   // assembled to keep it away from harvesters
   Array.prototype.forEach.call(document.querySelectorAll("a.report"), function (a) { a.href = "mailto:" + to + "?subject=" + encodeURIComponent("vonNeuro device report"); });
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   var UNITS = {_v: " V", _hz: " Hz", _s: " s", _ohm: " Ω", _j: " J", _a: " A"};
