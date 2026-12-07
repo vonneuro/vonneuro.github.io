@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data policy · vonNeuro</title>
+<meta name="description" content="What vonNeuro keeps, for how long, who can read it, and the hardware it runs on. Finished jobs are sealed with a key only you hold and deleted after seven days. We do not sell or share data.">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/network.css">
+<style>
+.short{display:grid;gap:10px;margin:0 0 1.6rem;padding:0;list-style:none}
+.short li{border:1px solid var(--line);border-left:2px solid var(--arc);background:var(--panel);border-radius:3px;padding:12px 16px}
+.short b{display:block;font-weight:600;margin-bottom:2px}
+.short span{color:var(--txt-soft);font-size:14.5px}
+p,li{max-width:68ch}
+.policy td:first-child{width:34%}
+.policy td:nth-child(2){width:33%}
+.table-scroll{overflow-x:auto}
+.updated{color:var(--txt-soft);font-size:13px}
+dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:6px 18px;font-size:14.5px;margin:.4rem 0 1rem}
+dt{color:var(--txt-soft)}
+dd{margin:0}
+@media (max-width:560px){ dl{grid-template-columns:1fr} dt{margin-top:6px} }
+</style>
+</head>
+<body>
+<div class="wrap narrow">
+  <header>
+    <a class="home" href="./"><img src="assets/vonneuro-mark.png" alt="">vonNeuro</a>
+    <nav><a href="./#examples">Examples</a><a href="hardware.html">Devices</a><a href="connect.html">Connect hardware</a><a href="signup.html">Sign up</a><a href="privacy.html" class="on">Data policy</a></nav>
+  </header>
+
+  <span class="label">vonNeuro · data policy</span>
+  <h1>Your data</h1>
+  <p class="lede">vonNeuro runs your experiments on physical hardware. This page says what we keep, for how long, who can
+    read it, and which machines it passes through.</p>
+
+  <ul class="short">
+    <li><b>Sealed with your key</b><span>Shortly after a job finishes, its inputs, settings, logs and result files are
+      encrypted with a key that only you hold. We cannot read them after that, and neither can our backups.</span></li>
+    <li><b>Deleted after 7 days</b><span>Job data is deleted automatically seven days after the job ends. Download what
+      you want to keep.</span></li>
+    <li><b>Not sold, not shared</b><span>We do not sell data or pass it to third parties, and we run no advertising.
+      This is why vonNeuro works with the Institute for Nonequilibrium Phenomena (INeP), a nonprofit association.</span></li>
+    <li><b>The hour limit is about sharing</b><span>The free plan's 1 hour of bench time per week is there so that many
+      people can take turns on the same instruments. It has nothing to do with your data.</span></li>
+  </ul>
+
+  <h2>What we keep, and for how long</h2>
+  <div class="table-scroll">
+  <table class="policy">
+    <thead><tr><th>Data</th><th>Readable by us?</th><th>Deleted</th></tr></thead>
+    <tbody>
+      <tr><td>A job's inputs, settings, logs and result files</td>
+          <td>Only while the job waits and runs, and for 15 minutes after it ends. Then it is sealed with your key.</td>
+          <td>7 days after the job ends</td></tr>
+      <tr><td>The job's usage record: type, device, start and end times, bench seconds used</td>
+          <td>Yes; it holds no measurement data</td><td>Kept with your account, for your bench-time balance</td></tr>
+      <tr><td>Scripts you save in the Python lab</td><td>No: sealed with your key</td><td>When you delete them</td></tr>
+      <tr><td>Python lab runs you choose to keep</td><td>Stored on the bench computer</td><td>24 hours after the run</td></tr>
+      <tr><td>Your account: username, email, password hash, optional GitHub username and the reason you gave</td>
+          <td>Yes, to run the account. Your password is stored only as a bcrypt hash.</td><td>When you ask us to delete the account</td></tr>
+      <tr><td>Mailing list: email, name, chosen topics</td><td>Yes, to send what you asked for</td><td>When you unsubscribe</td></tr>
+      <tr><td>Server logs: which hub addresses were called, and errors (no job content)</td><td>Yes</td><td>After 7 days</td></tr>
+      <tr><td>Database backups</td><td>Same as the database: sealed jobs stay sealed</td><td>After 7 days</td></tr>
+      <tr><td>Website visits: page, referring site, country, phone or computer</td>
+          <td>Yes, as counts. No cookies and no IP addresses; a visitor is recognised only within one day.</td><td>After one year</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>How sealing works</h2>
+  <p>Every account has its own key pair. The public half lets the hub seal a finished job without you being there.
+    The private half is stored only locked with your password, so the hub cannot unlock it on its own.</p>
+  <p>When you sign in, your browser, the Python client or the VS Code extension receives the unlocked key. It sends the
+    key back when you open your jobs, and the hub uses it in memory for that request only. Nobody else's key opens
+    your jobs, including an administrator's.</p>
+  <p>Two things follow from this, and we prefer to say them plainly:</p>
+  <ul>
+    <li>The instruments need your settings in readable form while a job runs, so data is readable on the bench
+      computer until 15 minutes after the job ends. That window lets your program collect its results.</li>
+    <li>If you reset a forgotten password, a new key is made and jobs sealed with the old one can no longer be
+      opened. They are deleted within seven days anyway.</li>
+  </ul>
+
+  <h2>Who else handles traffic</h2>
+  <p>None of these services receive your job data in stored form. They carry connections or serve files:</p>
+  <ul>
+    <li><b>Cloudflare</b> carries connections to hub.vonneuro.com through an encrypted tunnel, and serves the
+      domain's DNS.</li>
+    <li><b>ngrok</b> carries the older address that some early clients still use.</li>
+    <li><b>GitHub Pages</b> hosts this website.</li>
+    <li><b>Google Fonts</b>, <b>jsDelivr</b> and <b>unpkg</b> serve fonts and code libraries to your browser.
+      The Python lab downloads Python itself from jsDelivr.</li>
+  </ul>
+  <p>We use no analytics companies, advertising networks or tracking cookies.</p>
+
+  <h2>The hardware</h2>
+  <p>The hub, its database and every stored file are on one computer, which sits next to the instruments. The
+    database accepts connections only from that computer.</p>
+  <dl>
+    <dt>Location</dt><dd>Italy (EU)</dd>
+    <dt>Computer</dt><dd>Lenovo laptop, Intel Core i5-2410M, 4 GB RAM, 128 GB SSD, Windows 10 Pro</dd>
+    <dt>Database</dt><dd>PostgreSQL 17, on the same computer</dd>
+    <dt>Connection</dt><dd>The hub and the database listen only on the computer itself; the internet reaches the hub
+      only through the Cloudflare tunnel</dd>
+  </dl>
+  <p>The devices are plugged into that computer by USB. They receive only the settings of the run in progress and
+    store no copy of your data; a device may hold its last settings until the next run replaces them:</p>
+  <ul>
+    <li>16 memristors behind an analog multiplexer</li>
+    <li>16 series-RC circuits behind an analog multiplexer</li>
+    <li>A hardware p-bit sampler with 16 p-bits</li>
+    <li>A spiking-network emulator with 16 neurons, which also runs the p-spin sampler</li>
+    <li>A rate-coded memristor on a pulse rig</li>
+    <li>A BrainChip AKD1500 neuromorphic processor</li>
+    <li>An Okika AN231E04 field-programmable analog array</li>
+  </ul>
+  <p>The full list, with what each device can do, is on the <a href="hardware.html">devices page</a>. If devices run by
+    other people join the network, their pages will say so, and jobs you send to them pass through their computers.</p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>Download results within seven days of a job ending.</li>
+    <li>Delete saved scripts in the Python lab at any time.</li>
+    <li>Unsubscribe with the link in any of our emails.</li>
+    <li>To delete your account and everything with it, or to ask what we hold about you,
+      <a class="mail" href="#">email us</a>.</li>
+  </ul>
+  <p class="updated">Last updated 7 December 2026.</p>
+</div>
+
+<script>
+(function () {
+  var to = ["fc", "np.institute"].join("@");   // assembled to keep it away from harvesters
+  Array.prototype.forEach.call(document.querySelectorAll("a.mail"), function (a) {
+    a.href = "mailto:" + to + "?subject=" + encodeURIComponent("vonNeuro data request");
+  });
+})();
+</script>
+<script>/* Visit counter: no cookies, no IP stored (see hub.vonneuro.com admin). */
+(function(){try{if(!/(^|\.)vonneuro\.(com|github\.io)$/.test(location.hostname))return;
+var d=JSON.stringify({p:location.pathname,r:document.referrer,s:location.search}),u="https://hub.vonneuro.com/api/public/visit";
+if(!(navigator.sendBeacon&&navigator.sendBeacon(u,d)))fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"});}catch(e){}})();
+</script>
+</body>
+</html>
